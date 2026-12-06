@@ -8,17 +8,21 @@ Reusable skills for AI coding agents.
 
 ### Set up Antigravity
 
-From the target workspace root, run:
+Automatic activation in fresh conversations needs two steps: install the skill, then set the activation rule.
+
+**1. Install Skills Guru** from the target workspace root:
 
 ```sh
 npx skills add sheikh-tabarak/skills --skill skills-guru --agent antigravity
 ```
 
-For consistent activation in new conversations, add the following as an **Always On** workspace rule in Antigravity. A workspace install and rule apply to that workspace. To opt in across workspaces, install Skills Guru globally with `-g` and add the instruction to your global rules.
+**2. Add an Always On workspace rule** in Antigravity using the instruction below. A workspace install and rule apply to that workspace. To opt in across workspaces, install Skills Guru globally with `-g` and add the instruction to your global rules.
 
 > Before starting work on each new user message, evaluate whether it introduces actionable work that could benefit from a specialized skill. For qualifying requests, load and follow `skills-guru` before planning or executing the task. Reuse a compatible selection on follow-ups. Handle greetings, status checks, and straightforward edits directly. If the skill is unavailable, continue with the user's request.
 
 ### Check the setup
+
+Run these checks in Antigravity after both setup steps. Inspect the search, selected source and revision, any approval, and the file loaded by the agent.
 
 | Scenario | Expected behavior |
 | --- | --- |
@@ -26,7 +30,9 @@ For consistent activation in new conversations, add the following as an **Always
 | Ask to integrate a social platform, automate posting, and check indexing | The agent identifies distinct workflows and shares a selection where it covers multiple tasks. |
 | Ask a follow-up about the same audit | The agent reuses the compatible selection without another search. |
 | The most-installed result is irrelevant or fails source review | The agent skips it and checks the next qualifying candidate, or proceeds directly. |
-| Antigravity requests install approval | The agent asks for the selected skill only if it is important to the deliverable. |
+| Antigravity requests install approval | The agent pauses dependent work until approval. If declined, it continues without the skill. |
+| Ask for a simple button color change in a fresh conversation | The agent makes the edit directly without searching or installing. |
+| A same-named installed skill has a different or unknown source | The agent leaves it in place and skips that candidate. |
 
 ## Install other skills
 
