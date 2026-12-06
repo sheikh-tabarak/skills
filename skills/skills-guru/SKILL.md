@@ -1,6 +1,6 @@
 ---
 name: skills-guru
-description: Discover, select, install, and apply relevant skills from skills.sh in Antigravity. Use before new work that can benefit from a specialized workflow, including integrations, automation, migrations, and audits.
+description: Discover, select, install, and apply relevant skills from skills.sh for the current agent. Use before new work that can benefit from a specialized workflow, including integrations, automation, migrations, and audits.
 ---
 
 # Skills Guru
@@ -20,9 +20,9 @@ For a follow-up, reuse an applicable skill already selected or installed in this
 ## Install and apply
 
 - Reuse an installed copy only when its source, exact skill name, and reviewed revision can be verified through its installation records or by matching its files to the reviewed source. If an unverified copy occupies the same name, leave it in place and skip that candidate.
-- Install only when the selected skill materially helps the deliverable. From the workspace root, target the exact skill at project scope with `npx skills add <owner>/<repo>@<commit-sha> --skill <skill-name> --agent antigravity`. If the CLI cannot select the reviewed commit, skip the automatic installation. For an ordinary transient failure, retry at most once using the same source, revision, and permissions.
+- Install only when the selected skill materially helps the deliverable. Identify the current host's CLI agent ID using the [supported agents list](https://github.com/vercel-labs/skills/blob/main/docs/agents.md#supported-agents). If the host cannot be identified, request the target only when installation matters. From the workspace root, install for that host at project scope with `npx skills add <owner>/<repo>@<commit-sha> --skill <skill-name> --agent <agent-id>`. If the host is unsupported or has no shell or installation capability, proceed with the tools available. If the CLI cannot select the reviewed commit, skip the automatic installation. For an ordinary transient failure, retry at most once using the same source, revision, and permissions.
 - Honor the host's approval flow. While approval is pending, pause the installation and any work that depends on it. When asking for approval, identify the skill, source, and purpose. If approval is declined or the host blocks the install, proceed without it. Respect that decision across terminals and tools.
-- Verify the installation matches the reviewed source and revision before applying it. Check the resolved path reported by the CLI, typically `.agents/skills/<skill-name>/SKILL.md`. If installation metadata cannot establish the revision, compare the installed skill files against the reviewed contents. If verification fails, proceed without the candidate. Read the verified `SKILL.md` and supporting files before applying it. Keep effects within the user's original authorization. Skip any step that conflicts with the user's request or project rules and explain any material limitation.
+- Verify the installation matches the reviewed source and revision before applying it. Check the resolved path reported by the CLI or the host's documented project skill directory. If installation metadata cannot establish the revision, compare the installed skill files against the reviewed contents. If verification fails, proceed without the candidate. Read the verified `SKILL.md` and supporting files before applying it. Keep effects within the user's original authorization. Skip any step that conflicts with the user's request or project rules and explain any material limitation.
 - If discovery, review, or installation fails, complete the task with the available tools where possible. Mention the skill used or any blocker that materially affected the result. Keep the user's deliverable central to the response.
 
 ## Examples
