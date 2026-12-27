@@ -1,15 +1,10 @@
----
-name: smt-trading
-description: Multi-skill quantitative and smart-money trading framework orchestrator. Use when the user asks to analyze a market, forecast news impact, inspect order-book microstructure, plan trade entries or exits, enforce risk controls, validate/backtest strategies, or build live market data pipelines under the SMT Trading suite.
----
-
 # SMT Trading (Multi-Skill Suite)
 
-Modular trading skill suite organized by asset and domain. Each sub-skill is standalone and can be loaded independently via progressive disclosure, or orchestrated together end-to-end.
+Modular trading skill suite organized by asset and domain. Each sub-skill lives in its own leaf directory so the `skills` CLI and `skills.sh` index every sub-skill individually.
 
 ## Suite Layout
 
-- [`tao/`](./tao/SKILL.md) — **Bittensor (`TAO/USDT`)** spot analytics, adaptive regime prediction, panic-flush + falling-knife execution, SMC OB/IFVG bots, and verified free data stack backed by the public [TaoPulse](https://github.com/sheikh-tabarak/TaoPulse) repository.
+- [`tao/orchestrator/`](./tao/orchestrator/SKILL.md) — **Bittensor (`TAO/USDT`)** spot analytics, adaptive regime prediction, panic-flush + falling-knife execution, SMC OB/IFVG bots, and verified free data stack backed by the public [TaoPulse](https://github.com/sheikh-tabarak/TaoPulse) repository.
   - [`tao/news-forecaster/`](./tao/news-forecaster/SKILL.md) — Live RSS feeds, headline shock scoring, fundamental vs. liquidation-flush classification.
   - [`tao/market-regime-analyst/`](./tao/market-regime-analyst/SKILL.md) — Multi-window regime detection (`7d/30d/90d/All`), autocorrelation, UTC sessions, peer correlations.
   - [`tao/microstructure-analyst/`](./tao/microstructure-analyst/SKILL.md) — CKS OFI, top-3-tick depth, VPIN toxicity, sweep VWAP slippage, CVD, funding/OI/liquidations.
@@ -21,7 +16,7 @@ Modular trading skill suite organized by asset and domain. Each sub-skill is sta
 
 ## Routing Rules
 
-1. Identify the asset (`TAO` / `TAOUSDT` -> route into [`tao/SKILL.md`](./tao/SKILL.md)).
+1. Identify the asset (`TAO` / `TAOUSDT` -> route into [`tao/orchestrator/SKILL.md`](./tao/orchestrator/SKILL.md)).
 2. Load **only** the sub-skills required for the current task (do not load all 8 unless performing a full end-to-end trade workflow or system build).
 3. Before recommending any live entry, always pass checks from:
    1. `risk-and-safety-guard` (kill-switches, spread, shock risk)
@@ -31,4 +26,4 @@ Modular trading skill suite organized by asset and domain. Each sub-skill is sta
 
 ## Extending to New Assets
 
-To add another asset (e.g., `btc/`, `sol/`, `xauusd/`), mirror the `tao/` subfolder layout with its own `SKILL.md` orchestrator and specialized sub-skills backed by verified asset-specific data and backtests.
+To add another asset (e.g., `btc/`, `sol/`, `xauusd/`), mirror the `tao/` subfolder layout with no `SKILL.md` on the parent/category folder so `skills.sh` discovers every sub-skill individually.

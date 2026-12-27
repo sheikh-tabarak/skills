@@ -11,14 +11,14 @@ End-to-end workflow for **Binance Spot `TAOUSDT`** (long-only), grounded in `1.4
 
 | Sub-Skill | When to Load |
 | --- | --- |
-| [`news-forecaster`](./news-forecaster/SKILL.md) | Scoring RSS headlines, Fear & Greed, or classifying a dump as fundamental shock vs. liquidation flush |
-| [`market-regime-analyst`](./market-regime-analyst/SKILL.md) | Choosing `AUTO / 7d / 30d / 90d / All` window, reading BTC/RENDER/ETH/FET/NEAR beta, UTC session timing |
-| [`microstructure-analyst`](./microstructure-analyst/SKILL.md) | Reading OFI, bid depth, VPIN, sweep VWAP, CVD, funding, OI, forced liquidations |
-| [`trade-entry-manager`](./trade-entry-manager/SKILL.md) | Evaluating buy triggers, position sizing, falling-knife gate, or `5m`/`15m` OB + IFVG (`V1`/`V2`) entries |
-| [`trade-exit-manager`](./trade-exit-manager/SKILL.md) | Setting SL, uncapped trailing stop, signal/time exits, or `1R/2R/3R` partial profit targets |
-| [`risk-and-safety-guard`](./risk-and-safety-guard/SKILL.md) | Checking daily loss kill-switch, spread ceiling, event/API safety, and paper-mode guardrails |
-| [`backtest-and-validator`](./backtest-and-validator/SKILL.md) | Designing or auditing backtests without look-ahead bias or optimistic intrabar fills |
-| [`data-pipeline-collector`](./data-pipeline-collector/SKILL.md) | Fetching free live Binance/Subtensor/RSS/FNG data or avoiding known TAO API gotchas |
+| [`news-forecaster`](../news-forecaster/SKILL.md) | Scoring RSS headlines, Fear & Greed, or classifying a dump as fundamental shock vs. liquidation flush |
+| [`market-regime-analyst`](../market-regime-analyst/SKILL.md) | Choosing `AUTO / 7d / 30d / 90d / All` window, reading BTC/RENDER/ETH/FET/NEAR beta, UTC session timing |
+| [`microstructure-analyst`](../microstructure-analyst/SKILL.md) | Reading OFI, bid depth, VPIN, sweep VWAP, CVD, funding, OI, forced liquidations |
+| [`trade-entry-manager`](../trade-entry-manager/SKILL.md) | Evaluating buy triggers, position sizing, falling-knife gate, or `5m`/`15m` OB + IFVG (`V1`/`V2`) entries |
+| [`trade-exit-manager`](../trade-exit-manager/SKILL.md) | Setting SL, uncapped trailing stop, signal/time exits, or `1R/2R/3R` partial profit targets |
+| [`risk-and-safety-guard`](../risk-and-safety-guard/SKILL.md) | Checking daily loss kill-switch, spread ceiling, event/API safety, and paper-mode guardrails |
+| [`backtest-and-validator`](../backtest-and-validator/SKILL.md) | Designing or auditing backtests without look-ahead bias or optimistic intrabar fills |
+| [`data-pipeline-collector`](../data-pipeline-collector/SKILL.md) | Fetching free live Binance/Subtensor/RSS/FNG data or avoiding known TAO API gotchas |
 
 ## End-to-End Decision Sequence
 
