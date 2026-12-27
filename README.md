@@ -47,13 +47,18 @@ Run these checks in your agent after both setup steps. Inspect the search, selec
 
 Multi-skill trading framework backed by public research and live systems.
 
-### Bittensor (`TAO/USDT`) — [`skills/smt-trading/tao/`](skills/smt-trading/README.md)
+### Bittensor (`TAO/USDT`) — [`smt-trading-tao`](skills/smt-trading/tao/SKILL.md)
+
+Install the single bundled skill (includes all 8 TAO sub-skills below):
+
+```sh
+npx skills add sheikh-tabarak/skills --skill smt-trading-tao
+```
 
 Grounded in the public [sheikh-tabarak/TaoPulse](https://github.com/sheikh-tabarak/TaoPulse) repository (`1.42M+` real `1m` candles, `96+` verified events, `198` runtime enactments, and strict zero-look-ahead backtests).
 
-| Skill | Purpose |
+| Sub-Skill (bundled inside `smt-trading-tao`) | Purpose |
 | --- | --- |
-| [`smt-trading-tao`](skills/smt-trading/tao/orchestrator/SKILL.md) | End-to-end `TAOUSDT` spot orchestrator |
 | [`tao-news-forecaster`](skills/smt-trading/tao/news-forecaster/SKILL.md) | RSS feeds, shock scoring, fundamental vs. liquidation-flush taxonomy |
 | [`tao-market-regime-analyst`](skills/smt-trading/tao/market-regime-analyst/SKILL.md) | Adaptive `7d/30d/90d/All` regimes, autocorrelation, UTC sessions, peers |
 | [`tao-microstructure-analyst`](skills/smt-trading/tao/microstructure-analyst/SKILL.md) | CKS OFI, bid depth, VPIN, sweep VWAP, CVD, funding/OI/liquidations |
