@@ -43,6 +43,27 @@ Run these checks in your agent after both setup steps. Inspect the search, selec
 | Ask for a simple button color change in a fresh conversation | The agent makes the edit directly without searching or installing. |
 | A same-named installed skill has a different or unknown source | The agent leaves it in place and skips that candidate. |
 
+## SMT Trading (`skills/smt-trading`)
+
+Multi-skill trading framework backed by public research and live systems.
+
+### Bittensor (`TAO/USDT`) — [`skills/smt-trading/tao/`](skills/smt-trading/tao/SKILL.md)
+
+Grounded in the public [sheikh-tabarak/TaoPulse](https://github.com/sheikh-tabarak/TaoPulse) repository (`1.42M+` real `1m` candles, `96+` verified events, `198` runtime enactments, and strict zero-look-ahead backtests).
+
+| Skill | Purpose |
+| --- | --- |
+| [`smt-trading`](skills/smt-trading/SKILL.md) | Master orchestrator routing across assets and trading domains |
+| [`smt-trading/tao`](skills/smt-trading/tao/SKILL.md) | End-to-end `TAOUSDT` spot orchestrator |
+| [`tao-news-forecaster`](skills/smt-trading/tao/news-forecaster/SKILL.md) | RSS feeds, shock scoring, fundamental vs. liquidation-flush taxonomy |
+| [`tao-market-regime-analyst`](skills/smt-trading/tao/market-regime-analyst/SKILL.md) | Adaptive `7d/30d/90d/All` regimes, autocorrelation, UTC sessions, peers |
+| [`tao-microstructure-analyst`](skills/smt-trading/tao/microstructure-analyst/SKILL.md) | CKS OFI, bid depth, VPIN, sweep VWAP, CVD, funding/OI/liquidations |
+| [`tao-trade-entry-manager`](skills/smt-trading/tao/trade-entry-manager/SKILL.md) | Panic-flush sizing, 5-check falling-knife gate, `5m`/`15m` OB+IFVG (`V1`/`V2`) |
+| [`tao-trade-exit-manager`](skills/smt-trading/tao/trade-exit-manager/SKILL.md) | Uncapped trailing (`+0.50%/0.20%`, SL `-0.80%`) & OB+IFVG `1R/2R/3R` scaling |
+| [`tao-risk-and-safety-guard`](skills/smt-trading/tao/risk-and-safety-guard/SKILL.md) | Kill-switches, spread/shock pause, API hygiene, paper-first rules |
+| [`tao-backtest-and-validator`](skills/smt-trading/tao/backtest-and-validator/SKILL.md) | Zero-look-ahead 1m SL-before-TP audits & OOS crash checks |
+| [`tao-data-pipeline-collector`](skills/smt-trading/tao/data-pipeline-collector/SKILL.md) | Free Binance/Subtensor/RSS stack, Taostats v1, `TAOBTC` delist, V508–V602 |
+
 ## Install other skills
 
 List the available skills with:
